@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamcore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="images/icon.png" type="image/png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 style="font-size: 80px;">D R E A M C O R E</h1>
+            <div class="typewriter">This feels familiar, doesn't it?</div>
+        </header>
+    
+
+    <!-- Overlay Effects -->
+    <div class="crt-scanlines"></div>
+    <div class="grain-texture"></div>
+    <div class="vignette"></div>
+
+    <main>
+        <section class="image-grid">
+            <div class="card">
+                <img src="images/liminal_space.jpg" alt="The endless building">
+                <div class="card-caption">You've been fleeing from an entity for hours.</div>
+            </div>
+            <div class="card">
+                    <img src="images/liminal_space2.jpg" alt="The hills">
+                    <div class="card-caption">The endless houses in the hills.</div>
+                </div>
+        </section>
+
+        <article class="dialog">
+            <h2>Message Log #001</h2>
+            <p>Welcome back to the void. We missed your presence in the backrooms. Don't worry about the exit; it hasn't existed since 1994.</p>
+        </article>
+
+        <section style="display: flex; justify-content: space-around; font-family: 'Courier Prime'; font-size: 0.9rem; margin-top: 60px;">
+                <div>[ ERROR ]</div>
+                <div>[ NO SIGNAL ]</div>
+                <div>[ REMEMBER ]</div>
+            </section>
+    </main>
+
+    <footer>
+        <p>YOU ARE CURRENTLY VIEWING: LAYER 07. PLEASE REMAIN CALM.</p>
+    </footer>
+    </div>
+
+    <script>
+        // Randomly spawn "whispers" on the screen
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                const whisper = document.createElement('div');
+                whisper.innerText = "Don't turn around.";
+                whisper.style.position = 'fixed';
+                whisper.style.left = Math.random() * 80 + '%';
+                whisper.style.top = Math.random() * 80 + '%';
+                whisper.style.opacity = '0.2';
+                whisper.style.fontFamily = 'Courier Prime';
+                whisper.style.fontSize = '0.8rem';
+                whisper.style.pointerEvents = 'none';
+                document.body.appendChild(whisper);
+                
+                setTimeout(() => whisper.remove(), 3000);
+            }
+        }, 2000);
+    </script>
+</body>

@@ -1,0 +1,156 @@
+:root {
+    --bg-color: #d1d5db;
+    --text-color: #111827;
+    --accent-color: #4b5563;
+    --window-bg: #ffffff;
+    --glitch-speed: 0.2s;
+}
+
+/* GLOBAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'EB Garamond', serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* OVERLAYS FOR AESTHETIC EFFECT */
+.crt-scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size: 100% 4px, 4px 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.grain-texture {
+    position: fixed;
+    inset: 0;
+    box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    z-index: 99;
+}
+
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.5) 100%);
+    pointer-events: none;
+    z-index: 98;
+}
+
+/* MAIN LAYOUT */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+header {
+    text-align: center;
+    margin-top: 120px;
+}
+
+h1 {
+    font-size: clamp(3rem, 10vw, 6rem);
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+.typewriter {
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.25rem;
+    border-right: 2px solid #000;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 4s steps(30, end), blink 0.7s infinite;
+}
+
+@keyframes typing { from { width: 0 } to { width: 19em } }
+@keyframes blink { 50% { border-color: transparent } }
+
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 100px;
+    margin-top: 60px;
+}
+
+@media (min-width: 768px) {
+    .image-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.card {
+    background: #eee;
+    border: 1px solid #000;
+    padding: 5px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover { transform: scale(1.02); }
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.2);
+    opacity: 0.8;
+}
+
+.card-caption {
+    padding: 15px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* RETRO DIALOG BOX */
+.dialog {
+    background: var(--window-bg);
+    border: 2px solid #000;
+    padding: 30px;
+    box-shadow: 10px 10px 0 rgba(0, 0, 0, 1);
+    margin-top: 60px;
+}
+
+.dialog h2 {
+    font-family: 'Courier Prime', monospace;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.dialog p {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+}
+
+footer {
+    text-align: center;
+    opacity: 0.4;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.8rem;
+    margin-top: 50px;
+    margin-bottom: 100px;
+}
